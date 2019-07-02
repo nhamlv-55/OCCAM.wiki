@@ -10,7 +10,7 @@ The architecture is as follow:
 -	Using Python, we process dumps from OCCAM, extract relevant data, and use that data to train the model.
 The main work for this architecture was done in about 3 weeks. The biggest source of problem is to compile everything together: officially Pytorch requires using CMake, while our code base is pure Makefile. Also, the provided binary for Pytorch use old CXX ABI, while our code base use new CXX ABI, hence we had to compile Pytorch from source.
 ## Methods: 
-The method consists of the problem setting and the algorithm to learn from that setting.
+The method consists of the problem setting, the algorithm to learn from that setting, and tuning hyperparameters.
 ### Problem setting: 
 The direction I am taking is to view the problem as a Reinforcement learning problem, in which an agent (our model) will see a state s, and choose an action a, to minimize our predetermined reward r. Our action space A is very straight forward: only Yes or No. Our reward is the number of instructions in the final binary file. Our state space S, however, is still an open question. The only constant factor so far in s is features that we calculate at each call site: the number of basic blocks, the number of loops, the number of instructions, the number of load, store, branch and call instructions, for both the caller and the callee (we will use the term local_features to refer to this vector of size 14 from this point onward). For simplicity, let say our module has 21 callsites, S_i is the state at call site i^th. In addition to the local_features, I have tried:
 
@@ -26,7 +26,18 @@ The direction I am taking is to view the problem as a Reinforcement learning pro
 * Recurrent neural net: Assuming there is an underlying function F, such that
 h_i = F(h_{i-1}, S_i)
 We want to learn that F, knowing S_i, and h_21 = total number of instructions in the final binary. Recurrent neural net is the model to learn that function. So far, I have tried LSTM.
-
-Experiments: So far, all experiment has been done on `tree`. For tree, what I observed is running `opt` without specialization returns the smallest binary. So far, training Policy gradient for 200 iterations, each iteration do 200 samplings seems to move the model to the direction of saying "No" all the time (value of vector [yes, no] gradually move from nearly [0.5, 0.5] to [0.99, 0.01], but it is hard to say if it is good enough.  
+* Training loop:
+The pseudocode is as follow
+```
+policy := new policy
+for i in 0..no_of_iterations:
+  for j in 0..no_of_samplings:
+    sampling a run using policy
+  dataset = collect_data()
+  policy:=train(dataset)
+```
+### Parameters
+Beside normal hyper parameters like number of layers, number of node, learning rate, choice of optimizer, in this problem, we also need to normalize features across the board. The reason is: the features we are using have different order of magnitudes, number of instructions is an order more than number of basic blocks, etc. As of right now I take log10 for all the features.
+## Experiments: So far, all experiments has been done on `tree`. For tree, what I observed is running `opt` without specialization returns the smallest binary. So far, training Policy gradient for 200 iterations, each iteration do 200 samplings seems to move the model to the direction of saying "No" all the time (value of vector [yes, no] gradually moves from nearly [0.5, 0.5] to [0.99, 0.01]), but it is hard to say if it is good enough.  
 
 
