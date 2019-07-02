@@ -56,6 +56,7 @@ More precisely, I commented in and out one of the following lines to use differe
 ```
 ### Model:
 * Policy gradient: the model that I have tried the most so far is policy gradient using fully connected network. For the sake of simplicity, let say we consider S_i = {local_features, trace_i}. For different view of the state, I added more component and concatenated all of them before the last layer in the same fashion 
+![](https://github.com/nhamlv-55/OCCAM/blob/mlpolicy/Screen%20Shot%202019-07-01%20at%207.17.44%20PM.png)
 * Recurrent neural net: Assuming there is an underlying function F, such that
 h_i = F(h_{i-1}, S_i)
 We want to learn that F, knowing S_i, and h_21 = total number of instructions in the final binary. Recurrent neural net is the model to learn that function. So far, I have tried LSTM.
