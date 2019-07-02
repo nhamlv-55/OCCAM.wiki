@@ -12,7 +12,24 @@ The main work for this architecture was done in about 3 weeks. The biggest sourc
 ## Methods: 
 The method consists of the problem setting, the algorithm to learn from that setting, and tuning hyperparameters.
 ### Problem setting: 
-The direction I am taking is to view the problem as a Reinforcement learning problem, in which an agent (our model) will see a state s, and choose an action a, to minimize our predetermined reward r. Our action space A is very straight forward: only Yes or No. Our reward is the number of instructions in the final binary file. Our state space S, however, is still an open question. The only constant factor so far in s is features that we calculate at each call site: the number of basic blocks, the number of loops, the number of instructions, the number of load, store, branch and call instructions, for both the caller and the callee (we will use the term local_features to refer to this vector of size 14 from this point onward). For simplicity, let say our module has 21 callsites, S_i is the state at call site i^th. In addition to the local_features, I have tried:
+The direction I am taking is to view the problem as a Reinforcement learning problem, in which an agent (our model) will see a state s, and choose an action a, to minimize our predetermined reward r. Our action space A is very straight forward: only Yes or No. Our reward is the number of instructions in the final binary file. Our state space S, however, is still an open question. The only constant factor so far in s is features that we calculate at each call site: the number of basic blocks, the number of loops, the number of instructions, the number of load, store, branch and call instructions, for both the caller and the callee (we will use the term local_features to refer to this vector of size 14 from this point onward).
+```C
+std::vector<float> MLPolicy::getInstructionCount(llvm::Function *f) const {
+    std::vector<float> counts;
+    ...
+    counts.push_back(total_bb_count == 0 ? 0 : log10(total_bb_count));
+    counts.push_back(total_int_count== 0 ? 0 : log10(total_int_count));
+    counts.push_back(load_int_count == 0 ? 0 : log10(load_int_count));
+    counts.push_back(store_int_count== 0 ? 0 : log10(store_int_count));
+    counts.push_back(call_int_count  ==0 ? 0 : log10(call_int_count));
+    counts.push_back(branch_int_count==0 ? 0 : log10(branch_int_count));
+
+    counts.push_back(getLoopCount(f)==0  ? 0 : log10((float)getLoopCount(f)));
+
+    return counts;
+}
+``` 
+For simplicity, let say our module has 21 callsites, S_i is the state at call site i^th. In addition to the local_features, I have tried:
 
 * S_i = {local_features, trace_i}, in which trace_i is a vector of length 21, and trace_cs[k]=2 if the call site k^th (k<i) is specialized, trace_cs[k] = 1 if the call site k^th is not specialized, and = 0 for k >=i
 
@@ -21,6 +38,22 @@ The direction I am taking is to view the problem as a Reinforcement learning pro
 * S_i =  {local_features, one hot encoding of trace_i}, in which instead of using 1 and 2 to represent call site k^th being specialized, we use vector [1, 0] and [0,1] instead, and use vector [0, 0] for all k>=i.
 * S_i = {all local_features, one hot encoding of trace i}
 * S_i = {local_features, number of arguments, number of constant arguments, one hot encoding of trace i}
+
+More precisely, I commented in and out one of the following lines to use different settings
+
+```C
+      std::vector<float> features;
+      std::vector<float> callee_features = getInstructionCount(callee);
+      std::vector<float> caller_features = getInstructionCount(caller);
+
+      features.insert( features.end(), callee_features.begin(), callee_features.end() );
+      features.insert( features.end(), caller_features.begin(), caller_features.end() );
+      features.push_back(no_of_const);
+      features.push_back(no_of_arg);
+      features.insert( features.end(), (*trace).begin(), (*trace).end());
+      std::vector<float> trace_mask = std::vector<float>(42-(*trace).size(), 0);
+      features.insert( features.end(), trace_mask.begin(), trace_mask.end());
+```
 ### Model:
 * Policy gradient: the model that I have tried the most so far is policy gradient using fully connected network. For the sake of simplicity, let say we consider S_i = {local_features, trace_i}. For different view of the state, I added more component and concatenated all of them before the last layer in the same fashion 
 * Recurrent neural net: Assuming there is an underlying function F, such that
