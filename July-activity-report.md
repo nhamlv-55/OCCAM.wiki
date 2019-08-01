@@ -37,4 +37,4 @@ To counter that, we have 2 options:
 - Explicitly learn 2 dynamics, but this is a very niche field in RL research (Hierarchical Reinforcement Learning)
 - Have a better state representation so that we can represent both dynamics with just one bigger one.
 
-# Working on this problem would be the main thing to do in August.
+_Working on this problem would be the main thing to do in August._
