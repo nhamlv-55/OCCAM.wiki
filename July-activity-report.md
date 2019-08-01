@@ -21,4 +21,20 @@ The choice of using gRPC is because we are already use protobuf, and gRPC should
 Fig1. Current Implementation
 ![gRPC implementation](https://raw.githubusercontent.com/nhamlv-55/OCCAM/mlpolicy/gRPC.png)
 Fig2. gRPC Implementation
+
 However, as of right now, the client code in the cpp codebase hang on receiving response from the python server code. 
+## Why non of the combinations works? (new understanding about the problem)
+The main reason is the difference between OCCAM and popular Reinforcement Learning problems:
+![occam vs rl 2](https://raw.githubusercontent.com/nhamlv-55/OCCAM/mlpolicy/Screen%20Shot%202019-08-01%20at%202.21.34%20PM.png)
+
+Fig3. OCCAM vs other RL problems.
+
+In many RL problems, the states are "smooth", in a sense that there is one transition dynamic T that move 1 state to another: if you are in state s, if we know T, we can predict state s' that we will land in if we take action a.
+
+In OCCAM, on the contrary, we have 2 transition dynamics: one dictates how the module M move to M' after specialization (the yellow slice in Fig3), and one dictates how M move to M' after we run `LLVM opt` at the end of each iteration (the green slice in Fig3). Those 2 dynamics are vastly different, and that's why if we try to learn just 1 dynamic (as we have done so far), we will fail to solve the problem.
+
+To counter that, we have 2 options: 
+- Explicitly learn 2 dynamics, but this is a very niche field in RL research (Hierarchical Reinforcement Learning)
+- Have a better state representation so that we can represent both dynamics with just one bigger one.
+
+# Working on this problem would be the main thing to do in August.
