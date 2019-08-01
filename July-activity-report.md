@@ -14,7 +14,7 @@ In term of features, I tried to include more meaningful statistics, such as how 
 In term of optimization tricks, I have tried to normalize features to 0 mean and 1 std.
 
 ### gRPC.
-In term of infrastructure, I have implemented gRPC proto and API call in the codebase. The reason is we are getting closer to the point where having a separated machine learning model in each MLPolicy object (as in current implementation) is not a scalable solution (it is ok when the model is small, but when the model gets bigger, having multiple copies is clearly not a good idea). 
+In term of infrastructure, I have implemented gRPC proto and API calls into the codebase. The reason is we are getting closer to the point where having a separated machine learning model in each MLPolicy object (as in current implementation) is not a scalable solution. It is ok when the model is small, but when the model gets bigger, having multiple copies is clearly not a good idea. 
 
 The choice of using gRPC is because we are already use protobuf, and gRPC should have smaller overhead than REST.
 ![Current implementation](https://raw.githubusercontent.com/nhamlv-55/OCCAM/mlpolicy/current.png)
