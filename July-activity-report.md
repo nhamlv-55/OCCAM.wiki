@@ -22,7 +22,7 @@ Fig1. Current Implementation
 ![gRPC implementation](https://raw.githubusercontent.com/nhamlv-55/OCCAM/mlpolicy/gRPC.png)
 Fig2. gRPC Implementation
 
-However, as of right now, the client code in the cpp codebase hang on receiving response from the python server code. 
+However, as of right now, the client code in the cpp codebase hang on receiving responses from the python server code. The python binding of gRPC seems to be quite buggy, from what I can gathered in the project's Issue page on github.
 ## Why non of the combinations works? (new understanding about the problem)
 The main reason is the difference between OCCAM and popular Reinforcement Learning problems:
 ![occam vs rl 2](https://raw.githubusercontent.com/nhamlv-55/OCCAM/mlpolicy/Screen%20Shot%202019-08-01%20at%202.21.34%20PM.png)
