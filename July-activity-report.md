@@ -10,3 +10,15 @@ Roughly speaking, in Reinforcement learning, there are a few main approaches:
 In June, I have implemented Policy Gradient, and in July I implemented Q-learning (and it's slight modification Double Q-learning), as well as DAgger. 
 
 In term of features, I tried to include more meaningful statistics, such as how many times a function is called, etc.
+
+In term of optimization tricks, I have tried to normalize features to 0 mean and 1 std.
+
+### gRPC.
+In term of infrastructure, I have implemented gRPC proto and API call in the codebase. The reason is we are getting closer to the point where having a separated machine learning model in each MLPolicy object (as in current implementation) is not a scalable solution (it is ok when the model is small, but when the model gets bigger, having multiple copies is clearly not a good idea). 
+
+The choice of using gRPC is because we are already use protobuf, and gRPC should have smaller overhead than REST.
+![Current implementation](https://raw.githubusercontent.com/nhamlv-55/OCCAM/mlpolicy/current.png)
+Fig1. Current Implementation
+![gRPC implementation](https://raw.githubusercontent.com/nhamlv-55/OCCAM/mlpolicy/gRPC.png)
+Fig2. gRPC Implementation
+However, as of right now, the client code in the cpp codebase hang on receiving response from the python server code. 
