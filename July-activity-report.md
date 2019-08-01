@@ -1,4 +1,5 @@
-# Sort summary: In July, I have tried many combinations of different models, features, and approach and none of them worked. However, after all those failed experiments, I came to a much better understanding of the root of the problem. Accordingly, the report will contain 2 parts: what I have tried and why none of them worked.
+## Sort summary: 
+In July, I have tried many combinations of different models, features, and approach and none of them worked. However, after all those failed experiments, I came to a much better understanding of the root of the problem. Accordingly, the report will contain 2 parts: what I have tried and why none of them worked.
 ## I. What I have tried:
 In July, other than fixing various bugs and refactoring, I have implemented and tried 2 other types of approach in Reinforcement Learning: Q-Learning and imitation learning (DAgger).
 Roughly speaking, in Reinforcement learning, there are a few main approaches:
