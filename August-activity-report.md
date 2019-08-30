@@ -2,7 +2,7 @@ This month is filled with exciting discovers.
 ## State aliasing and a new feature.
 The biggest breakthrough comes from recognizing the state aliasing problem. Given two call sites `CS1` and `CS2`, in the same caller `foo`, calling to the same callee `bar`, with same arguments, specializing one or the other changes the final binary differently. Hence, an optimal policy has to be able to distinguish the 2 call-sites.
 
-There are multiple ways to distinguish the 2: we can have a `window` of neighbouring LLVM IR (e.g 5 IR before and 5 after), or we can use line number, etc. To test out the hypothesis, and for the sake of simplicity, I use the size of the remaining worklist as a feature. Note that due to our implementation, all of our features will be normalized into a normal distribution with 0 mean and 1 std. That means the feature we use is not exactly an index (an integer indicating line number), but a float indicating how much work had been done before reaching that call site.
+There are multiple ways to distinguish the 2: we can have a `window` of neighbouring LLVM IRs (e.g 5 IRs before and 5 after), or we can use line number, etc. To test out the hypothesis, and for the sake of simplicity, I use the size of the remaining worklist as a feature. Note that due to our implementation, all of our features will be normalized into a normal distribution with 0 mean and 1 std. That means the feature we use is not exactly an index (an integer indicating line number), but a float indicating how much work had been done before reaching that call site.
 
 ### Results (part 1)
 All the results are from running on tree. The x-axis is the number of training iteration. The y-axis is the metric that we are measuring
