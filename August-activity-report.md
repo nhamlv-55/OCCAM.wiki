@@ -35,7 +35,7 @@ By using LLVM -print-after-all to look further, I have realized that `opt -o3`, 
 
 Which leads to a question: could we try to optimize something else?
 
-## ROP gadgets.
+## Gadget Set Analyzer.
 One of the use cases in the original OCCAM paper is security: a tigher control flow graph, achieved by specialization, should reduce the attacking surface. A concrete metrics that we can use is how many ROP gadgets could be found in the final binary.
 
 However, Brown [(CSET 19)](https://www.usenix.org/conference/cset19/presentation/brown) pointed out that measuring the attacking surface is more complicated than that, and he introduced his tool Gadget Set Analyzer (GSA), to help understanding the problem. 
