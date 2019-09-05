@@ -26,7 +26,7 @@ Random:
 ```
 => We have learnt to never specialize! An even closer look at the policy confirms it for us
 
-![policy](https://lh3.googleusercontent.com/PBVAgqwJFzbfH3rW_gAsTRWx5PBzxppPug8ft5BUhBt7iBm-EY0iCEdKzShjPLl-xmWgAoL0ZsGu-4TH48r3W0EaikJk7zGpiRpsU7o=s323)
+![policy](https://raw.githubusercontent.com/nhamlv-55/OCCAM/master/unnamed.png)
 
 In the above table, the first 2 columns indicate the prediction of the policy: should we say no (first column), or yes (second column). As we can tell, after training, it drifts to saying no all the time.
 
@@ -46,7 +46,7 @@ Incorporating GSA into OCCAM is not really straightforward, due to the fact that
 ### Results (part 2)
 Armed with GSA and a new feature that we think is useful, we now rerun the pipeline. 
 
-![ROP gadgets](https://lh4.googleusercontent.com/xdvvV-1AKjQhRWxNkVNJCaBMFAwMXbzuEDSWLU-Xfv1IYbfSOKQkVgg9xCRntxVv3sXmYN_6exN3A8QnX6tMPqWzXeRJNobOKgHLB30=s432)
+![ROP gadgets](https://raw.githubusercontent.com/nhamlv-55/OCCAM/master/rop.png)
 
 Fig 1. Minimizing the number of ROP gadgets
 ```
@@ -59,7 +59,7 @@ Random:
 ```
 => We have learnt something better than trivial heuristics!
 
-![JOP gadgets](https://lh6.googleusercontent.com/rcXXueA6GwZnvd2jLQPl_wAQgVaDR7z9Qd5gCjBDamcxTvBRZaX3M8RjDRwH3ngut_dNiUj7JKfLfgW9cFvPGlWyg_1_mQqV_Su-tNE=s640)
+![JOP gadgets](https://raw.githubusercontent.com/nhamlv-55/OCCAM/master/jop.png)
 
 Fig 2. Minimizing the number of JOP gadgets
 ```
@@ -73,7 +73,7 @@ Random:
 ```
 => We have learnt something better than trivial heuristics!
 
-![COP gadgets](https://lh3.googleusercontent.com/BmMX_05bNT77Hhn0d0mtHifvqwWGRXpvitNSdud5xodNwTk87lWUvg5OMNUbs6-DAhyLPWVsh9JhCAXSG9XKzwTToPBlIOPloN4L6-w=s640)
+![COP gadgets](https://raw.githubusercontent.com/nhamlv-55/OCCAM/master/cop.png)
 
 Fig 3. Minimizing the number of COP gadgets
 
