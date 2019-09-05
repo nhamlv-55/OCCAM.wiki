@@ -6,7 +6,7 @@ There are multiple ways to distinguish the 2: we can have a `window` of neighbou
 
 ### Results (part 1)
 All the results are from running on tree. The x-axis is the number of training iteration. The y-axis is the metric that we are measuring
-![number of instructions](https://lh3.googleusercontent.com/BmMX_05bNT77Hhn0d0mtHifvqwWGRXpvitNSdud5xodNwTk87lWUvg5OMNUbs6-DAhyLPWVsh9JhCAXSG9XKzwTToPBlIOPloN4L6-w=s640)
+![number of instructions](https://raw.githubusercontent.com/nhamlv-55/OCCAM/master/inst.png)
 
 Fig 0. Minimizing the number of instructions
 
